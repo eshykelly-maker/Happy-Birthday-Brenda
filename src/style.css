@@ -394,3 +394,66 @@ footer{color:#fff!important;background:rgba(20,65,48,.82)!important;border:2px s
 .pokemon-image{filter:drop-shadow(0 10px 8px #243a3a55)}
 @keyframes cardHolo{0%,35%{transform:translateX(-65%) rotate(15deg)}75%,100%{transform:translateX(65%) rotate(15deg)}}
 @media(max-width:760px){main{padding:18px 10px 26px}.world{height:460px}.mini-game{padding:13px}.slot-reel{min-height:76px;font-size:40px}.mini-game h2{font-size:10px}}
+
+
+/* Pokémon companheiro passeando ao redor da carta aberta */
+.modal-backdrop{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow-y:auto!important;
+}
+.card-modal{
+  position:relative!important;
+  overflow:visible!important;
+  flex:0 0 auto;
+  margin:28px auto!important;
+}
+.pokemon-orbit{
+  position:absolute;
+  inset:17px;
+  z-index:5;
+  pointer-events:none;
+  overflow:visible;
+}
+.pokemon-orbit img{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:68px;
+  height:68px;
+  object-fit:contain;
+  filter:drop-shadow(0 7px 5px #172b3266);
+  transform-origin:center;
+  animation:pokemonCardOrbit 8s linear infinite;
+  will-change:transform;
+}
+@keyframes pokemonCardOrbit{
+  0%{transform:translate(-50%,-50%) translate(0,-218px) scale(.78);z-index:0}
+  12.5%{transform:translate(-50%,-50%) translate(112px,-205px) scale(.84)}
+  25%{transform:translate(-50%,-50%) translate(154px,-105px) scale(.94)}
+  37.5%{transform:translate(-50%,-50%) translate(154px,105px) scale(1.02)}
+  50%{transform:translate(-50%,-50%) translate(0,218px) scale(1.08)}
+  62.5%{transform:translate(-50%,-50%) translate(-154px,105px) scale(1.02)}
+  75%{transform:translate(-50%,-50%) translate(-154px,-105px) scale(.94)}
+  87.5%{transform:translate(-50%,-50%) translate(-112px,-205px) scale(.84)}
+  100%{transform:translate(-50%,-50%) translate(0,-218px) scale(.78)}
+}
+@media(max-width:430px){
+  .pokemon-orbit{inset:18px}
+  .pokemon-orbit img{width:54px;height:54px}
+  @keyframes pokemonCardOrbit{
+    0%{transform:translate(-50%,-50%) translate(0,-190px) scale(.78)}
+    12.5%{transform:translate(-50%,-50%) translate(90px,-178px) scale(.84)}
+    25%{transform:translate(-50%,-50%) translate(128px,-90px) scale(.94)}
+    37.5%{transform:translate(-50%,-50%) translate(128px,90px) scale(1.02)}
+    50%{transform:translate(-50%,-50%) translate(0,190px) scale(1.08)}
+    62.5%{transform:translate(-50%,-50%) translate(-128px,90px) scale(1.02)}
+    75%{transform:translate(-50%,-50%) translate(-128px,-90px) scale(.94)}
+    87.5%{transform:translate(-50%,-50%) translate(-90px,-178px) scale(.84)}
+    100%{transform:translate(-50%,-50%) translate(0,-190px) scale(.78)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .pokemon-orbit img{animation-duration:24s}
+}
