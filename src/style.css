@@ -43,9 +43,9 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
 /* Tela de abertura pixel-art baseada na referência enviada */
 .intro-screen{position:fixed;inset:0;z-index:30;background-color:#72b7df;background-position:center;background-size:cover;display:grid;place-items:center;overflow:hidden}
 .intro-screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#102b4610,#102b4630);pointer-events:none}
-.intro-brand{position:absolute;z-index:1;top:26%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(12px,3vw,36px);white-space:nowrap}
-.intro-brand span{font-family:'Press Start 2P',monospace;font-size:clamp(23px,5vw,52px);color:#ffdc35;-webkit-text-stroke:1.5px #1e3976;text-shadow:3px 4px 0 #1c3472,0 0 12px #fff8;letter-spacing:-2px}
-.intro-brand b{font-family:'Press Start 2P',monospace;font-size:clamp(9px,1.5vw,16px);line-height:1.8;color:#fff4a6;text-shadow:2px 3px 0 #20386f,0 0 7px #142f67;transform:rotate(-4deg)}
+.intro-brand{position:absolute;z-index:1;top:27%;left:67%;transform:none;display:flex;align-items:center;white-space:nowrap}
+.intro-brand span{display:none}
+.intro-brand b{font-family:'Press Start 2P',monospace;font-size:clamp(8px,1.25vw,14px);line-height:1.8;color:#fff4a6;text-shadow:2px 3px 0 #20386f,0 0 7px #142f67;transform:rotate(-4deg)}
 .intro-start{position:absolute;z-index:2;top:43%;left:50%;transform:translateX(-50%);width:min(42vw,260px);height:56px;border:0;background:transparent;cursor:pointer}
 .intro-start:focus-visible{outline:3px dashed #fff;outline-offset:3px}
 .tcg-card{border:5px solid #d5b35e;border-radius:17px;padding:5px;background:linear-gradient(135deg,#fff5c8,#b98d3d 18%,#fff0b2 35%,#9b7638 55%,#fff4c5 75%,#b38a43);box-shadow:0 12px 30px #121e2e55, inset 0 0 0 2px #fff9;position:relative;overflow:hidden}
@@ -73,4 +73,4 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
 .card-modal{max-height:92vh;overflow-y:auto;max-width:390px;padding:17px}
 @keyframes foilSweep{0%,30%{transform:translateX(-65%) rotate(12deg)}70%,100%{transform:translateX(65%) rotate(12deg)}}
 @keyframes holoShine{0%,100%{opacity:.2}50%{opacity:.65}}
-@media(max-width:430px){.intro-brand{top:28%;gap:10px}.intro-brand span{font-size:clamp(18px,6vw,27px)}.intro-brand b{font-size:8px}.holo-art{height:175px!important}.tcg-name-row strong{font-size:20px}.card-modal{max-width:360px}}
+@media(max-width:430px){.intro-brand{top:34%;left:50%;transform:translateX(-50%);text-align:center}.intro-brand b{font-size:8px}.holo-art{height:175px!important}.tcg-name-row strong{font-size:20px}.card-modal{max-width:360px}}
