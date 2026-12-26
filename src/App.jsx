@@ -172,6 +172,9 @@ function CardModal({card,onClose}) {
   if(!card) return null;
   return <div className="modal-backdrop" onClick={onClose}>
     <div className="card-modal" onClick={e=>e.stopPropagation()}>
+      <div className="pokemon-orbit" aria-hidden="true">
+        <img src={card.image} alt="" />
+      </div>
       <button className="close" onClick={onClose} aria-label="Fechar">×</button>
       <div className={`collect-card tcg-card ${card.type.toLowerCase()}`} style={{'--card-color':card.color}}>
         <div className="tcg-inner">
