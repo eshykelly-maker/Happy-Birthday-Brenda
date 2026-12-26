@@ -295,7 +295,9 @@ export default function App(){
       <div className="subtitle">Um mundo especial para <strong>Brenda</strong> <span>♥</span></div>
       <MusicPlayer/>
       <p>Escolha uma Pokébola e descubra a surpresa que existe dentro dela.</p>
+      <button className="mini-game-link" onClick={()=>setShowMiniGame(v=>!v)}>{showMiniGame?"Fechar mini jogo":"✦ Abrir mini jogo retrô"}</button>
     </header>
+    {showMiniGame && <SlotMachine/>}
     <section className="scene-wrap">
       <div className="scene-label"><span>✧</span> SALA DE COLECIONADOR <span>✧</span></div>
       <World onOpen={openCard} opened={found}/>
