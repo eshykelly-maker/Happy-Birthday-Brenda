@@ -187,6 +187,7 @@ function CardModal({card,onClose}) {
           <div className="quality-panel">
             <div className="quality-label">QUALIDADES QUE ESTA CARTA REPRESENTA</div>
             <div className="quality-tags">{card.qualities.map(q=><span key={q}>{q}</span>)}</div>
+            <div className="birthday-message-label">✦ MENSAGEM DE ANIVERSÁRIO ✦</div>
             <div className="card-message">{card.message}</div>
           </div>
           <div className="tcg-footer"><span>POKÉMON BIRTHDAY · BRENDA EDITION</span><span>★ {card.rarity}</span></div>
