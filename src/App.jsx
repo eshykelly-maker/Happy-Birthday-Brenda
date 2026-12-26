@@ -246,11 +246,45 @@ function MusicPlayer(){
   useEffect(()=>()=>{if(timerRef.current)clearInterval(timerRef.current);if(audioRef.current)audioRef.current.close().catch(()=>{});},[]);
   return <button className={`music-toggle ${playing?'is-playing':''}`} onClick={toggle} aria-label={playing?'Pausar trilha':'Tocar trilha'}><span>{playing?'♫':'♪'}</span>{playing?'Pausar trilha':'Tocar trilha 8-bit'}</button>;
 }
+function SlotMachine(){
+  const symbols=['⚡','🔥','💧','🌿','⭐','♡'];
+  const [reels,setReels]=useState(['⚡','⭐','♡']);
+  const [spinning,setSpinning]=useState(false);
+  const [message,setMessage]=useState('Puxe a alavanca e tente formar uma combinação especial!');
+  const spin=()=>{
+    if(spinning)return;
+    setSpinning(true);
+    setMessage('Girando os rolos...');
+    let ticks=0;
+    const timer=setInterval(()=>{
+      setReels([0,1,2].map(()=>symbols[Math.floor(Math.random()*symbols.length)]));
+      ticks++;
+      if(ticks>=12){
+        clearInterval(timer);
+        const result=[0,1,2].map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
+        setReels(result);
+        setMessage(result.every(x=>x===result[0])?'✨ JACKPOT! Uma combinação perfeita para o aniversário da Brenda!':'Mais uma tentativa? A sorte está na próxima aventura!');
+        setSpinning(false);
+      }
+    },100);
+  };
+  return <section className="mini-game">
+    <div className="mini-game-heading"><div><span className="eyebrow">BÔNUS RETRÔ</span><h2>Mini jogo Pokémon</h2><p>Uma pequena máquina de combinações, só para brincar!</p></div><span className="game-pixel-icon">★</span></div>
+    <div className="slot-cabinet">
+      <div className="slot-top"><span>POKÉMON SLOT</span><span>★ BONUS ★</span></div>
+      <div className="slot-score"><span>BRINCADEIRA</span><b>000888</b><span>PRÊMIO</span><b>888</b></div>
+      <div className="slot-reels">{reels.map((r,i)=><div className={`slot-reel ${spinning?'rolling':''}`} key={i}>{r}</div>)}</div>
+      <button className="slot-spin" onClick={spin} disabled={spinning}>{spinning?'GIRANDO...':'▶ GIRAR'}</button>
+      <p className="slot-message">{message}</p>
+    </div>
+  </section>;
+}
+
 export default function App(){
   const [showIntro,setShowIntro]=useState(true);
   const [active,setActive]=useState(null);
   const [found,setFound]=useState([]);
-  const [showFinal,setShowFinal]=useState(false);
+  const [showFinal,setShowFinal]=useState(false);\n  const [showMiniGame,setShowMiniGame]=useState(false);
   const openCard=(i)=>{setActive(i);setFound(prev=>prev.includes(i)?prev:[...prev,i]);};
   return <main>
     {showIntro && <IntroScreen onStart={()=>setShowIntro(false)}/>}
