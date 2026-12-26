@@ -351,3 +351,46 @@ footer{
   .collection{padding:24px 14px;border-radius:17px}
   .scene-wrap{border-width:5px}
 }
+
+/* Fundo principal inspirado na tela de campo de um RPG Pokémon retrô */
+html{background:#83b7c9}
+body{background:transparent!important;color:#193e3b;isolation:isolate}
+body::before{background-image:url('/grass-game-background.webp')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;image-rendering:pixelated;transform:none!important}
+body::after{background:linear-gradient(180deg,rgba(8,35,45,.08),rgba(9,48,35,.23))!important}
+main{max-width:1080px;padding:28px 22px 34px}
+.hero,.collection{background:rgba(244,255,220,.94)!important;border:5px solid #8c713e;border-radius:8px!important;box-shadow:0 7px 0 #5b4b2c,0 12px 28px #122d2c55!important;backdrop-filter:none!important}
+.hero{margin-bottom:18px;padding:20px 18px 22px}
+.hero h1{color:#e34f4e;text-shadow:3px 3px 0 #f7d88e,5px 5px 0 #8d603a}
+.hero p,.subtitle{color:#294d40}
+.scene-wrap{background:linear-gradient(180deg,#8bd5f2 0%,#b8e8f5 48%,#8dcf65 49%,#6db64f 100%)!important;border:7px solid #e9d28d!important;border-radius:9px!important;box-shadow:0 8px 0 #735b35,0 18px 40px #122d2c66!important}
+.scene-label{top:12px;color:#1e5948;text-shadow:1px 1px #f5ffcf,2px 2px #f5ffcf}
+.world{height:580px}.world canvas{filter:contrast(1.04) saturate(1.08)}
+.collection{margin-top:22px;padding:28px 22px}
+.collection h2{font-family:'Press Start 2P',monospace;font-size:16px;line-height:1.7;color:#35613c}
+.mini-card{border:3px solid #d7c78d!important;border-radius:5px!important;background:linear-gradient(145deg,#fffef0,#e6f5d8)!important;box-shadow:0 4px 0 #a18b52,0 7px 12px #344b2b22!important}
+.mini-card.revealed{background:linear-gradient(145deg,#fff9d9,#d9f1ce)!important}.mini-icon{border:2px solid #d8c47d}
+footer{color:#fff!important;background:rgba(20,65,48,.82)!important;border:2px solid #d9c47d!important}
+.music-toggle,.mini-game-link{border:2px solid #d9c47d!important;border-radius:5px!important;background:linear-gradient(#fff9d9,#f3dfa0)!important;color:#674b27!important;box-shadow:0 4px 0 #8c713e!important;font-weight:900;cursor:pointer}
+.mini-game-link{display:block;margin:15px auto 0;padding:10px 15px;font-family:'Press Start 2P',monospace;font-size:9px}
+.mini-game{margin:0 auto 18px;padding:20px;max-width:720px;border:5px solid #8c713e;border-radius:8px;background:rgba(245,255,224,.96);box-shadow:0 7px 0 #5b4b2c,0 12px 28px #122d2c55}
+.mini-game-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.mini-game h2{font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.7;color:#35613c;margin:8px 0}
+.mini-game p{color:#59765b;font-size:13px;margin:5px 0 12px}.game-pixel-icon{font-size:36px;color:#e5b83e;text-shadow:2px 2px #8b6230}
+.slot-cabinet{max-width:420px;margin:10px auto 0;padding:13px;border:5px solid #a83e13;border-radius:8px;background:repeating-linear-gradient(135deg,#f7a22e 0 9px,#e97920 9px 18px);box-shadow:inset 0 0 0 3px #ffd85b,0 7px 0 #78340f}
+.slot-top{display:flex;justify-content:space-between;padding:7px 9px;background:#8d240d;color:#ffe45e;font-family:'Press Start 2P',monospace;font-size:8px}
+.slot-score{display:flex;justify-content:space-around;align-items:center;gap:4px;padding:8px 2px;color:#fff6a2;font:700 8px 'Press Start 2P',monospace;text-shadow:1px 1px #70220d}
+.slot-score b{color:#fff;font-size:12px}
+.slot-reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#a93513;border:3px solid #f8cf42}
+.slot-reel{display:grid;place-items:center;min-height:95px;background:linear-gradient(90deg,#fff5d5,#fff 48%,#f2e4bd);border:3px solid #6e6b57;border-radius:3px;color:#293e46;font-size:48px;text-shadow:0 2px 0 #c4c4c4;box-shadow:inset 0 0 9px #a58e55}
+.slot-reel.rolling{animation:slotRoll .12s linear infinite}
+.slot-spin{display:block;margin:9px auto 5px;padding:10px 22px;border:3px solid #fff1a5;border-radius:4px;background:linear-gradient(#ef5630,#b92818);color:white;font:10px 'Press Start 2P',monospace;cursor:pointer;box-shadow:0 4px 0 #772010}
+.slot-spin:disabled{opacity:.8;cursor:wait}
+.slot-message{text-align:center!important;color:#fff8cb!important;font-size:11px!important;font-weight:800;min-height:32px;margin:12px 4px 0!important}
+@keyframes slotRoll{0%{transform:translateY(-3px);filter:blur(1px)}50%{transform:translateY(3px);filter:blur(2px)}100%{transform:translateY(-3px);filter:blur(1px)}}
+.card-modal{perspective:1200px}
+.collect-card.tcg-card{border:8px solid #e9cf83!important;border-radius:15px!important;background:linear-gradient(145deg,#fffce8,#e7d9a8)!important;box-shadow:0 14px 0 #9b773d,0 22px 34px #0005,inset 0 0 0 2px #fff9!important;transform:rotateX(1deg);position:relative;overflow:hidden}
+.collect-card.tcg-card::after{content:"";position:absolute;inset:-70%;pointer-events:none;opacity:.2;background:linear-gradient(115deg,transparent 40%,#fff 48%,#8df8ff 51%,#fff 54%,transparent 62%);transform:translateX(-60%) rotate(15deg);animation:cardHolo 5s ease-in-out infinite}
+.pokemon-art{border:4px solid #f8e8ac!important;box-shadow:inset 0 0 0 2px #fff,0 5px 10px #453b2750}
+.pokemon-image{filter:drop-shadow(0 10px 8px #243a3a55)}
+@keyframes cardHolo{0%,35%{transform:translateX(-65%) rotate(15deg)}75%,100%{transform:translateX(65%) rotate(15deg)}}
+@media(max-width:760px){main{padding:18px 10px 26px}.world{height:460px}.mini-game{padding:13px}.slot-reel{min-height:76px;font-size:40px}.mini-game h2{font-size:10px}}
