@@ -165,3 +165,30 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
   .intro-brand{top:22%;left:50%;transform:translateX(-50%)}
   .intro-brand b{font-size:22px !important;-webkit-text-stroke:1.7px #17418f}
 }
+
+/* Título Pokémon Birthday em destaque */
+.intro-brand{
+  top:20%;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  text-align:center;
+  z-index:5;
+}
+.intro-brand b{
+  display:block;
+  font-size:48px !important;
+  line-height:1.25;
+  letter-spacing:1px;
+  -webkit-text-stroke:3px #17418f;
+  text-shadow:4px 5px 0 #17418f,0 0 10px #fff8;
+  transform:none;
+}
+@media(max-width:700px){
+  .intro-brand{top:20%;left:50%;transform:translateX(-50%)}
+  .intro-brand b{font-size:38px !important;-webkit-text-stroke:2.5px #17418f}
+}
+@media(max-width:430px){
+  .intro-brand{top:20%;left:50%;transform:translateX(-50%)}
+  .intro-brand b{font-size:32px !important;-webkit-text-stroke:2px #17418f}
+}
