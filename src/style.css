@@ -39,3 +39,38 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
 .quality-tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
 .quality-tags span{font-size:9px;font-weight:800;color:#665a47;background:color-mix(in srgb,var(--card-color) 28%,white);border:1px solid color-mix(in srgb,var(--card-color) 55%,white);padding:4px 8px;border-radius:999px}
 .mini-icon img{width:37px;height:37px;object-fit:contain;filter:drop-shadow(0 2px 2px #425b5b33)}
+
+/* Tela de abertura pixel-art baseada na referência enviada */
+.intro-screen{position:fixed;inset:0;z-index:30;background-color:#72b7df;background-position:center;background-size:cover;display:grid;place-items:center;overflow:hidden}
+.intro-screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#102b4610,#102b4630);pointer-events:none}
+.intro-brand{position:absolute;z-index:1;top:26%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(12px,3vw,36px);white-space:nowrap}
+.intro-brand span{font-family:'Press Start 2P',monospace;font-size:clamp(23px,5vw,52px);color:#ffdc35;-webkit-text-stroke:1.5px #1e3976;text-shadow:3px 4px 0 #1c3472,0 0 12px #fff8;letter-spacing:-2px}
+.intro-brand b{font-family:'Press Start 2P',monospace;font-size:clamp(9px,1.5vw,16px);line-height:1.8;color:#fff4a6;text-shadow:2px 3px 0 #20386f,0 0 7px #142f67;transform:rotate(-4deg)}
+.intro-start{position:absolute;z-index:2;top:43%;left:50%;transform:translateX(-50%);width:min(42vw,260px);height:56px;border:0;background:transparent;cursor:pointer}
+.intro-start:focus-visible{outline:3px dashed #fff;outline-offset:3px}
+.tcg-card{border:5px solid #d5b35e;border-radius:17px;padding:5px;background:linear-gradient(135deg,#fff5c8,#b98d3d 18%,#fff0b2 35%,#9b7638 55%,#fff4c5 75%,#b38a43);box-shadow:0 12px 30px #121e2e55, inset 0 0 0 2px #fff9;position:relative;overflow:hidden}
+.tcg-card:before{content:"";position:absolute;inset:4px;border-radius:10px;border:1px solid #fff9;pointer-events:none;z-index:2}
+.tcg-card:after{content:"";position:absolute;inset:-80%;background:linear-gradient(115deg,transparent 38%,#ffffff12 43%,#fff9 48%,#8deaff55 51%,#f7a7e755 54%,transparent 61%);transform:translateX(-55%) rotate(12deg);animation:foilSweep 5s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+.tcg-inner{position:relative;z-index:1;border-radius:9px;padding:9px;background:linear-gradient(155deg,#fffef5,#f5e8c8 70%,#fff9e8);border:1px solid #94753b}
+.tcg-topline{display:flex;justify-content:space-between;font-size:8px;font-weight:900;letter-spacing:1px;color:#796238}
+.tcg-name-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;color:#243342}
+.tcg-name-row strong{font-size:23px;font-weight:1000;letter-spacing:-.5px;text-shadow:0 1px #fff}
+.tcg-name-row span{font-weight:900;font-size:14px;white-space:nowrap}.tcg-name-row i{font-style:normal;display:inline-grid;place-items:center;background:var(--card-color);width:23px;height:23px;border-radius:50%;margin-left:4px;box-shadow:inset 0 1px 4px #fff9}
+.holo-art{height:210px!important;margin:6px 0 4px!important;border:3px solid #fff;border-radius:5px!important;box-shadow:0 0 0 1px #ad9b74,0 3px 9px #5a4c2c55;background:radial-gradient(circle at 50% 48%,#fff 0,#fff9e9 22%,var(--card-color) 100%)!important}
+.holo-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,#ffffff00 0 9px,#ffffff42 10px 11px,transparent 12px 20px),linear-gradient(115deg,transparent 20%,#fff8 48%,transparent 68%);mix-blend-mode:screen;pointer-events:none;animation:holoShine 4s linear infinite}
+.holo-art .pokemon-image{width:77%;height:88%;filter:drop-shadow(0 9px 6px #293a4555)}
+.tcg-rarity-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c7b58b;padding:4px 1px;font-size:8px;font-weight:1000;letter-spacing:.7px;color:#725d39}
+.tcg-ability{padding:8px 2px 6px;border-bottom:1px solid #d7c9a9;display:grid;gap:3px}
+.tcg-ability small{font-size:8px;font-weight:900;color:#b65c48;letter-spacing:1px}.tcg-ability strong{font-size:13px;color:#2f3c47}
+.tcg-attack{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:9px 2px;color:#263846;border-bottom:1px solid #d7c9a9}
+.energy-orbs{font-size:13px;letter-spacing:-3px;color:#9b6c3c;white-space:nowrap}.tcg-attack strong{font-size:12px}.tcg-attack b{font-size:16px}
+.quality-panel{margin-top:7px;padding:8px;border-radius:7px;background:linear-gradient(135deg,#fff8df,#f3e4c0);border:1px solid #d7c28f}
+.quality-label{font-size:8px;letter-spacing:1px;font-weight:1000;color:#806b48}
+.quality-tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.quality-tags span{font-size:8px;font-weight:900;color:#5a4b37;background:color-mix(in srgb,var(--card-color) 38%,white);border:1px solid color-mix(in srgb,var(--card-color) 70%,white);padding:4px 7px;border-radius:4px}
+.card-message{font-size:11px;line-height:1.45;font-weight:800;color:#3f4c52;text-align:left;padding:7px 2px 3px;min-height:0}
+.tcg-footer{display:flex;justify-content:space-between;gap:6px;padding:7px 1px 0;font-size:7px;letter-spacing:.6px;font-weight:900;color:#826e4d}
+.card-modal{max-height:92vh;overflow-y:auto;max-width:390px;padding:17px}
+@keyframes foilSweep{0%,30%{transform:translateX(-65%) rotate(12deg)}70%,100%{transform:translateX(65%) rotate(12deg)}}
+@keyframes holoShine{0%,100%{opacity:.2}50%{opacity:.65}}
+@media(max-width:430px){.intro-brand{top:28%;gap:10px}.intro-brand span{font-size:clamp(18px,6vw,27px)}.intro-brand b{font-size:8px}.holo-art{height:175px!important}.tcg-name-row strong{font-size:20px}.card-modal{max-width:360px}}
