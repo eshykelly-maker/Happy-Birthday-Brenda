@@ -16,7 +16,7 @@ const splashBackground = 'data:image/webp;base64,UklGRgYhAABXRUJQVlA4IPogAABwpAC
 
 function IntroScreen({onStart}){
   return <div className="intro-screen" style={{backgroundImage:`url(${splashBackground})`}}>
-    <div className="intro-brand"><span>POKÉMON</span><b>POKÉMON<br/>BIRTHDAY</b></div>
+    <div className="intro-brand"><b>POKÉMON<br/>BIRTHDAY</b></div>
     <button className="intro-start" onClick={onStart} aria-label="Press Start para entrar no mundo Pokémon"></button>
   </div>;
 }
