@@ -57,8 +57,8 @@ function World({ onOpen, opened }) {
     const platform = new THREE.Mesh(new THREE.CylinderGeometry(5.3,5.5,.28,48), mat('#d7b58a'));
     platform.position.set(0,.02,0); platform.receiveShadow=true; scene.add(platform);
     // Cenário ilustrado inspirado na referência enviada: céu, floresta e Pokémon ao fundo.
-    // O arquivo fica em public/pokemon.webp e é carregado como painel atrás do expositor.
-    const backdropTexture = new THREE.TextureLoader().load('/pokemon.webp');
+    // O arquivo fica em public/pokemon-background.webp e é carregado como painel atrás do expositor.
+    const backdropTexture = new THREE.TextureLoader().load('/pokemon-background.webp');
     backdropTexture.colorSpace = THREE.SRGBColorSpace;
     backdropTexture.minFilter = THREE.LinearMipmapLinearFilter;
     backdropTexture.magFilter = THREE.LinearFilter;
