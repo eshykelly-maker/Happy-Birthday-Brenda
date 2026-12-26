@@ -2,14 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 const cards = [
-  { name:'Pikachu', type:'ELÉTRICO', number:'025', message:'Que seu novo ciclo venha cheio de energia, alegria e motivos para sorrir. Feliz aniversário, Brenda!', color:'#f7cf43', symbol:'⚡' },
-  { name:'Eevee', type:'NORMAL', number:'133', message:'Que a vida sempre te surpreenda com caminhos lindos, novas descobertas e muito carinho.', color:'#b98252', symbol:'♡' },
-  { name:'Sylveon', type:'FADA', number:'700', message:'Que nunca faltem amor, delicadeza e pessoas que façam seu coração feliz. Você merece coisas lindas!', color:'#f49ac2', symbol:'✧' },
-  { name:'Bulbasaur', type:'PLANTA', number:'001', message:'Que seus sonhos cresçam fortes e floresçam no tempo certo. Um aniversário maravilhoso para você!', color:'#75b98b', symbol:'❀' },
-  { name:'Charmander', type:'FOGO', number:'004', message:'Que sua luz continue brilhando e que a chama da felicidade te acompanhe em cada aventura.', color:'#f28d55', symbol:'🔥' },
-  { name:'Squirtle', type:'ÁGUA', number:'007', message:'Que seu caminho seja leve, tranquilo e cheio de momentos que aqueçam o coração.', color:'#70b8df', symbol:'✦' },
-  { name:'Jigglypuff', type:'FADA', number:'039', message:'Que a sua vida tenha uma trilha sonora bonita, muitas risadas e sonhos que virem realidade.', color:'#e99ac5', symbol:'♫' },
-  { name:'Mew', type:'PSÍQUICO', number:'151', message:'Uma pessoa especial merece um dia especial. Que esse novo capítulo seja tão incrível quanto você!', color:'#d8a4dc', symbol:'☆' }
+  { name:'Pikachu', type:'ELÉTRICO', number:'025', qualities:['Alegria','Energia contagiante',' espontaneidade'], message:'Que seu novo ciclo venha cheio de energia, alegria e motivos para sorrir. Que essa luz bonita que você transmite continue iluminando tudo ao seu redor. Feliz aniversário, Brenda!', color:'#f7cf43', symbol:'⚡', image:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png' },
+  { name:'Eevee', type:'NORMAL', number:'133', qualities:['Versatilidade','Carinho','Novas possibilidades'], message:'Assim como Eevee, você tem um mundo inteiro de possibilidades pela frente. Que a vida te surpreenda com caminhos lindos, novas descobertas e muito carinho.', color:'#b98252', symbol:'♡', image:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png' },
+  { name:'Sylveon', type:'FADA', number:'700', qualities:['Delicadeza','Afeto','Doçura'], message:'Que nunca faltem amor, delicadeza e pessoas que façam seu coração feliz. Que você receba todo o carinho bonito que merece!', color:'#f49ac2', symbol:'✧', image:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png' },
+  { name:'Bulbasaur', type:'PLANTA', number:'001', qualities:['Crescimento','Esperança','Cuidado'], message:'Que seus sonhos cresçam fortes e floresçam no tempo certo. Que cada novo dia traga motivos para evoluir, sorrir e acreditar em coisas lindas.', color:'#75b98b', symbol:'❀', image:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png' },
+  { name:'Charmander', type:'FOGO', number:'004', qualities:['Coragem','Determinação','Brilho próprio'], message:'Que sua luz continue brilhando e que a chama da felicidade te acompanhe em cada aventura. Nunca deixe de acreditar na força que existe em você!', color:'#f28d55', symbol:'🔥', image:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png' },
+  { name:'Squirtle', type:'ÁGUA', number:'007', qualities:['Leveza','Calma','Amizade'], message:'Que seu caminho seja leve, tranquilo e cheio de momentos que aqueçam o coração. Que você encontre beleza até nas pequenas coisas da vida.', color:'#70b8df', symbol:'✦', image:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png' },
+  { name:'Jigglypuff', type:'FADA', number:'039', qualities:['Alegria','Doçura','Criatividade'], message:'Que a sua vida tenha uma trilha sonora bonita, muitas risadas e sonhos que virem realidade. Que nunca faltem motivos para cantar e celebrar!', color:'#e99ac5', symbol:'♫', image:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png' },
+  { name:'Mew', type:'PSÍQUICO', number:'151', qualities:['Singularidade','Imaginação','Encanto'], message:'Uma pessoa especial merece um dia especial. Que esse novo capítulo seja cheio de descobertas mágicas, sonhos realizados e momentos inesquecíveis!', color:'#d8a4dc', symbol:'☆', image:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png' }
 ];
 
 function World({ onOpen, opened }) {
@@ -154,9 +154,11 @@ function CardModal({card,onClose}) {
     <div className="card-modal" onClick={e=>e.stopPropagation()}>
       <button className="close" onClick={onClose} aria-label="Fechar">×</button>
       <div className="collect-card" style={{'--card-color':card.color}}>
-        <div className="card-top"><span>{card.name}</span><b>{card.number}</b></div>
-        <div className="pokemon-art"><div className="art-glow"></div><div className="pokemon-symbol">{card.symbol}</div><span className="art-caption">UMA SURPRESA PARA BRENDA</span></div>
+        <div className="card-top"><span>{card.name}</span><b>#{card.number}</b></div>
+        <div className="pokemon-art"><div className="art-glow"></div><img className="pokemon-image" src={card.image} alt={card.name} /><span className="art-caption">UMA SURPRESA PARA BRENDA</span></div>
         <div className="card-type">{card.type} · CARTA ESPECIAL</div>
+        <div className="quality-label">O QUE ESTA CARTA REPRESENTA</div>
+        <div className="quality-tags">{card.qualities.map(q=><span key={q}>{q}</span>)}</div>
         <div className="card-message">{card.message}</div>
         <div className="card-bottom">POKÉMON BIRTHDAY · BRENDA EDITION <span>✦</span></div>
       </div>
@@ -164,6 +166,46 @@ function CardModal({card,onClose}) {
       <button className="primary-btn" onClick={onClose}>Guardar na coleção</button>
     </div>
   </div>;
+}
+
+
+function MusicPlayer(){
+  const [playing,setPlaying]=useState(false);
+  const audioRef=useRef(null);
+  const timerRef=useRef(null);
+  const stepRef=useRef(0);
+  const melody=[659,784,880,784,659,523,587,659,523,587,659,784,880,988,880,784,659,587,523,587,659,784,659,523];
+  const stop=()=>{
+    if(timerRef.current){clearInterval(timerRef.current);timerRef.current=null;}
+    if(audioRef.current){audioRef.current.close().catch(()=>{});audioRef.current=null;}
+    setPlaying(false);
+  };
+  const toggle=async()=>{
+    if(playing){stop();return;}
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)return;
+    const ctx=new AudioContextClass();
+    audioRef.current=ctx;
+    await ctx.resume();
+    const playNote=()=>{
+      const freq=melody[stepRef.current%melody.length];
+      stepRef.current++;
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type='square';
+      osc.frequency.value=freq;
+      gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045,ctx.currentTime+0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.19);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start();osc.stop(ctx.currentTime+0.2);
+    };
+    playNote();
+    timerRef.current=setInterval(playNote,230);
+    setPlaying(true);
+  };
+  useEffect(()=>()=>{if(timerRef.current)clearInterval(timerRef.current);if(audioRef.current)audioRef.current.close().catch(()=>{});},[]);
+  return <button className={`music-toggle ${playing?'is-playing':''}`} onClick={toggle} aria-label={playing?'Pausar música':'Tocar música'}><span>{playing?'♫':'♪'}</span>{playing?'Pausar musiquinha':'Tocar musiquinha Pokémon'}</button>;
 }
 
 export default function App(){
@@ -176,6 +218,7 @@ export default function App(){
       <div className="eyebrow">✦ UMA SURPRESA FOI PREPARADA PARA VOCÊ ✦</div>
       <h1>Pokémon Birthday</h1>
       <div className="subtitle">Um mundo especial para <strong>Brenda</strong> <span>♥</span></div>
+      <MusicPlayer/>
       <p>Escolha uma Pokébola e descubra a surpresa que existe dentro dela.</p>
     </header>
     <section className="scene-wrap">
@@ -187,7 +230,7 @@ export default function App(){
       <div className="progress"><strong>{found.length}</strong><span> / 8 cartas</span></div>
       <div className="mini-cards">
         {cards.map((c,i)=><button key={c.name} className={`mini-card ${found.includes(i)?'revealed':''}`} onClick={()=>found.includes(i)&&setActive(i)} disabled={!found.includes(i)}>
-          <span className="mini-icon">{found.includes(i)?c.symbol:'?'}</span><b>{found.includes(i)?c.name:'Carta misteriosa'}</b>
+          <span className="mini-icon">{found.includes(i)?<img src={c.image} alt="" />:'?'}</span><b>{found.includes(i)?c.name:'Carta misteriosa'}</b>
         </button>)}
       </div>
       {found.length===8 && <button className="primary-btn final-btn" onClick={()=>setShowFinal(true)}>Abrir surpresa final ❤️</button>}
