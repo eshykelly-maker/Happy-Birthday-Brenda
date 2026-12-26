@@ -285,7 +285,8 @@ export default function App(){
   const [showIntro,setShowIntro]=useState(true);
   const [active,setActive]=useState(null);
   const [found,setFound]=useState([]);
-  const [showFinal,setShowFinal]=useState(false);\n  const [showMiniGame,setShowMiniGame]=useState(false);
+  const [showFinal,setShowFinal]=useState(false);
+  const [showMiniGame,setShowMiniGame]=useState(false);
   const openCard=(i)=>{setActive(i);setFound(prev=>prev.includes(i)?prev:[...prev,i]);};
   return <main>
     {showIntro && <IntroScreen onStart={()=>setShowIntro(false)}/>}
