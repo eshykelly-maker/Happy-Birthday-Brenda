@@ -278,3 +278,76 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
   .intro-start{top:47%;min-width:210px}
   .start-prompt{font-size:10px;padding:10px 12px;border-width:2px}
 }
+
+/* Paisagem Pokémon como fundo externo de toda a página */
+html{min-height:100%;background:#173b54}
+body{
+  min-height:100vh;
+  background:transparent !important;
+  position:relative;
+  isolation:isolate;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background-image:url('/pokemon-background.webp');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  transform:scale(1.02);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,35,54,.24),rgba(8,35,54,.38));
+}
+main{
+  position:relative;
+  background:transparent;
+}
+.hero{
+  margin:0 0 22px;
+  padding:20px 18px 24px;
+  border:2px solid rgba(255,255,255,.72);
+  border-radius:22px;
+  background:rgba(248,253,246,.88);
+  box-shadow:0 12px 35px rgba(8,35,54,.2);
+  backdrop-filter:blur(8px);
+}
+.scene-wrap{
+  background:rgba(15,65,83,.18);
+  border:8px solid #f4d98d;
+  border-radius:24px;
+  box-shadow:0 18px 48px rgba(5,27,43,.34),inset 0 0 0 2px rgba(255,255,255,.45);
+}
+.scene-label{
+  color:#244d56;
+  text-shadow:0 1px 3px #fff;
+}
+.collection{
+  margin-top:26px;
+  padding:30px 22px;
+  border:2px solid rgba(255,255,255,.7);
+  border-radius:22px;
+  background:rgba(248,253,246,.9);
+  box-shadow:0 12px 35px rgba(8,35,54,.22);
+  backdrop-filter:blur(8px);
+}
+footer{
+  margin-top:22px;
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:18px;
+  color:#fff;
+  background:rgba(9,42,60,.72);
+  text-shadow:0 1px 3px #102d3c;
+}
+@media(max-width:760px){
+  .hero{padding:16px 12px 20px;border-radius:17px}
+  .collection{padding:24px 14px;border-radius:17px}
+  .scene-wrap{border-width:5px}
+}
