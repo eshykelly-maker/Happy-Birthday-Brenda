@@ -220,3 +220,61 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
   .intro-brand{top:16%;left:50%;transform:translateX(-50%)}
   .intro-brand b{font-size:64px !important;-webkit-text-stroke:2.5px #17418f}
 }
+
+/* Botão PRESS START em estilo de jogo Pokémon retrô */
+.intro-start{
+  top:48%;
+  left:50%;
+  transform:translateX(-50%);
+  width:auto;
+  min-width:270px;
+  height:auto;
+  padding:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+}
+.start-prompt{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  padding:13px 19px;
+  border:3px solid #d9eaff;
+  border-radius:5px;
+  background:linear-gradient(180deg,#315b8d 0%,#173b70 100%);
+  color:#fff;
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(11px,1.5vw,17px);
+  line-height:1.6;
+  letter-spacing:1px;
+  text-shadow:2px 2px 0 #17345e;
+  box-shadow:0 5px 0 #10294f,0 0 0 3px #17345e,0 0 18px #d9efff88;
+  animation:pressStartPulse 1.15s steps(2,end) infinite;
+}
+.start-prompt i{
+  color:#ffe34d;
+  font-style:normal;
+  font-size:1.15em;
+  text-shadow:2px 2px 0 #9b5b25;
+}
+.intro-start:hover .start-prompt{
+  background:linear-gradient(180deg,#4778ad 0%,#234c83 100%);
+  transform:translateY(-2px);
+}
+.intro-start:focus-visible{outline:3px dashed #fff;outline-offset:9px}
+@keyframes pressStartPulse{
+  0%,49%{opacity:1}
+  50%,100%{opacity:.78}
+}
+@media(max-width:700px){
+  .intro-start{top:48%;min-width:230px}
+  .start-prompt{font-size:12px;padding:11px 14px;gap:9px}
+}
+@media(max-width:430px){
+  .intro-start{top:47%;min-width:210px}
+  .start-prompt{font-size:10px;padding:10px 12px;border-width:2px}
+}
