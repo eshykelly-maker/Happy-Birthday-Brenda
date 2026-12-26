@@ -139,3 +139,29 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
   .intro-brand{top:25%;left:50%;transform:translateX(-50%);text-align:center}
   .intro-brand b{font-size:14px}
 }
+
+/* Aumentar de verdade o título da abertura */
+.intro-brand{
+  top:22%;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  text-align:center;
+}
+.intro-brand b{
+  display:block;
+  font-size:32px !important;
+  line-height:1.35;
+  letter-spacing:.5px;
+  -webkit-text-stroke:2.5px #17418f;
+  text-shadow:3px 4px 0 #17418f,0 0 8px #fff7;
+  transform:none;
+}
+@media(max-width:700px){
+  .intro-brand{top:22%;left:50%;transform:translateX(-50%)}
+  .intro-brand b{font-size:26px !important;-webkit-text-stroke:2px #17418f}
+}
+@media(max-width:430px){
+  .intro-brand{top:22%;left:50%;transform:translateX(-50%)}
+  .intro-brand b{font-size:22px !important;-webkit-text-stroke:1.7px #17418f}
+}
