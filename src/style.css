@@ -30,3 +30,12 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
 @keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:scale(.86) translateY(15px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(max-width:760px){main{padding:25px 12px}.world{height:440px}.mini-cards{grid-template-columns:repeat(4,1fr)}.scene-wrap{border-width:5px}.collection{padding:28px 4px}.progress{margin-top:-39px}.mini-card{min-height:90px}}
 @media(max-width:430px){.world{height:370px}.hero p{font-size:13px}.eyebrow{font-size:8px}.card-modal{padding:18px}.pokemon-art{height:160px}}
+
+/* Cartas ilustradas e trilha 8-bit original */
+.music-toggle{margin:18px auto 0;border:1px solid #e8c879;background:#fffaf0;color:#8b6b37;border-radius:999px;padding:10px 18px;font:800 13px Nunito;cursor:pointer;display:flex;align-items:center;gap:9px;box-shadow:0 5px 15px #8b75401a;transition:.2s}
+.music-toggle span{font-size:20px;color:#df5962}.music-toggle:hover,.music-toggle.is-playing{background:#fff0cf;transform:translateY(-1px)}
+.pokemon-image{position:relative;z-index:1;width:74%;height:82%;object-fit:contain;filter:drop-shadow(0 8px 8px #40505a38);animation:float 2.8s ease-in-out infinite}
+.quality-label{text-align:left;font-size:8px;letter-spacing:1.3px;font-weight:900;color:#8c9b92;margin-top:8px}
+.quality-tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.quality-tags span{font-size:9px;font-weight:800;color:#665a47;background:color-mix(in srgb,var(--card-color) 28%,white);border:1px solid color-mix(in srgb,var(--card-color) 55%,white);padding:4px 8px;border-radius:999px}
+.mini-icon img{width:37px;height:37px;object-fit:contain;filter:drop-shadow(0 2px 2px #425b5b33)}
