@@ -192,3 +192,31 @@ footer{text-align:center;padding:25px;color:#7c9998;font-size:12px}
   .intro-brand{top:20%;left:50%;transform:translateX(-50%)}
   .intro-brand b{font-size:32px !important;-webkit-text-stroke:2px #17418f}
 }
+
+/* Título em dobro: grande e centralizado */
+.intro-brand{
+  top:16%;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:96vw;
+  text-align:center;
+  z-index:5;
+}
+.intro-brand b{
+  display:block;
+  font-size:96px !important;
+  line-height:1.18;
+  letter-spacing:1px;
+  -webkit-text-stroke:4px #17418f;
+  text-shadow:6px 7px 0 #17418f,0 0 12px #fff8;
+  transform:none;
+}
+@media(max-width:700px){
+  .intro-brand{top:16%;left:50%;transform:translateX(-50%)}
+  .intro-brand b{font-size:76px !important;-webkit-text-stroke:3px #17418f}
+}
+@media(max-width:430px){
+  .intro-brand{top:16%;left:50%;transform:translateX(-50%)}
+  .intro-brand b{font-size:64px !important;-webkit-text-stroke:2.5px #17418f}
+}
