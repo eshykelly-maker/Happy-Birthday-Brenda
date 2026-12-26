@@ -56,8 +56,18 @@ function World({ onOpen, opened }) {
     ground.position.y = -.35; ground.receiveShadow = true; scene.add(ground);
     const platform = new THREE.Mesh(new THREE.CylinderGeometry(5.3,5.5,.28,48), mat('#d7b58a'));
     platform.position.set(0,.02,0); platform.receiveShadow=true; scene.add(platform);
-    const backWall = new THREE.Mesh(new THREE.BoxGeometry(12,5,.35), mat('#eaf6d9'));
-    backWall.position.set(0,2.5,-3.1); scene.add(backWall);
+    // Cenário ilustrado inspirado na referência enviada: céu, floresta e Pokémon ao fundo.
+    // O arquivo fica em public/pokemon.webp e é carregado como painel atrás do expositor.
+    const backdropTexture = new THREE.TextureLoader().load('/pokemon.webp');
+    backdropTexture.colorSpace = THREE.SRGBColorSpace;
+    backdropTexture.minFilter = THREE.LinearMipmapLinearFilter;
+    backdropTexture.magFilter = THREE.LinearFilter;
+    const backdrop = new THREE.Mesh(
+      new THREE.PlaneGeometry(12.8, 7.2),
+      new THREE.MeshBasicMaterial({ map: backdropTexture, side: THREE.DoubleSide, fog: false })
+    );
+    backdrop.position.set(0, 3.0, -3.35);
+    scene.add(backdrop);
 
     // Expositor: madeira, duas prateleiras e suportes individuais.
     const wood = mat('#98643f'), trim = mat('#e9c99b'), dark = mat('#65452f');
@@ -151,7 +161,7 @@ function World({ onOpen, opened }) {
       cancelAnimationFrame(raf); window.removeEventListener('resize',resize);
       renderer.domElement.removeEventListener('click',onClick);
       renderer.dispose(); host.removeChild(renderer.domElement);
-      scene.traverse(o=>{if(o.geometry)o.geometry.dispose(); if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});
+      scene.traverse(o=>{if(o.geometry)o.geometry.dispose(); if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});
     };
   },[]);
   return <div className="world" ref={mount} aria-label="Expositor tridimensional de Pokébolas"><div className="world-hint">✦ Clique em uma Pokébola para revelar sua carta ✦</div></div>;
