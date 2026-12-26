@@ -56,21 +56,22 @@ function World({ onOpen, opened }) {
     ground.position.y = -.35; ground.receiveShadow = true; scene.add(ground);
     const platform = new THREE.Mesh(new THREE.CylinderGeometry(5.3,5.5,.28,48), mat('#d7b58a'));
     platform.position.set(0,.02,0); platform.receiveShadow=true; scene.add(platform);
-    // Cenário ilustrado inspirado na referência enviada: céu, floresta e Pokémon ao fundo.
-    // O arquivo fica em public/pokemon-background.webp e é carregado como painel atrás do expositor.
-    const backdropTexture = new THREE.TextureLoader().load('/pokemon-background.webp');
-    backdropTexture.colorSpace = THREE.SRGBColorSpace;
-    backdropTexture.minFilter = THREE.LinearMipmapLinearFilter;
-    backdropTexture.magFilter = THREE.LinearFilter;
-    const backdrop = new THREE.Mesh(
-      new THREE.PlaneGeometry(12.8, 7.2),
-      new THREE.MeshBasicMaterial({ map: backdropTexture, side: THREE.DoubleSide, fog: false })
-    );
-    backdrop.position.set(0, 3.0, -3.35);
-    scene.add(backdrop);
+    // Fundo 3D inspirado em uma rota de jogo Pokémon clássico.
+    const sky = new THREE.Mesh(new THREE.PlaneGeometry(13,7.4), new THREE.MeshBasicMaterial({color:'#78c9ef'}));
+    sky.position.set(0,3,-3.4); scene.add(sky);
+    const farHill = new THREE.Mesh(new THREE.SphereGeometry(1,32,20),new THREE.MeshStandardMaterial({color:'#399d69',roughness:1}));
+    farHill.scale.set(5.8,1.15,.22); farHill.position.set(-2.7,.65,-3.1); scene.add(farHill);
+    const nearHill = new THREE.Mesh(new THREE.SphereGeometry(1,32,20),new THREE.MeshStandardMaterial({color:'#53b85e',roughness:1}));
+    nearHill.scale.set(5.2,.82,.25); nearHill.position.set(3.2,.2,-3.0); scene.add(nearHill);
+    const distantTreeMat = new THREE.MeshStandardMaterial({color:'#176d55',roughness:1});
+    for(let i=0;i<25;i++){
+      const x=-6.2+i*.52;
+      const tree=new THREE.Mesh(new THREE.ConeGeometry(.24,.75,5),distantTreeMat);
+      tree.position.set(x,.85+(i%3)*.08,-2.85); scene.add(tree);
+    }
 
     // Expositor: madeira, duas prateleiras e suportes individuais.
-    const wood = mat('#98643f'), trim = mat('#e9c99b'), dark = mat('#65452f');
+    const wood = new THREE.MeshStandardMaterial({color:'#87512f',roughness:.42}), trim = new THREE.MeshStandardMaterial({color:'#f2d3a0',roughness:.3,metalness:.12}), dark = mat('#49301f',.5);
     const shelf = (y) => {
       const s = new THREE.Mesh(new THREE.BoxGeometry(8.8,.22,1.35), wood);
       s.position.set(0,y,-.25); s.castShadow=true; s.receiveShadow=true; scene.add(s);
@@ -97,14 +98,14 @@ function World({ onOpen, opened }) {
       const y = row === 0 ? 2.38 : .68;
       const z = .1;
       const group = new THREE.Group(); group.position.set(x,y,z); ballGroup.add(group);
-      const red = new THREE.Mesh(new THREE.SphereGeometry(.43,32,24,0,Math.PI*2,0,Math.PI/2), mat('#e64245',.35));
-      const white = new THREE.Mesh(new THREE.SphereGeometry(.43,32,24,0,Math.PI*2,Math.PI/2,Math.PI/2), mat('#f8f7ef',.35));
+      const red = new THREE.Mesh(new THREE.SphereGeometry(.46,48,32,0,Math.PI*2,0,Math.PI/2), new THREE.MeshPhysicalMaterial({color:'#e92832',roughness:.22,metalness:.08,clearcoat:1,clearcoatRoughness:.12}));
+      const white = new THREE.Mesh(new THREE.SphereGeometry(.46,48,32,0,Math.PI*2,Math.PI/2,Math.PI/2), new THREE.MeshPhysicalMaterial({color:'#fffdf7',roughness:.22,metalness:.04,clearcoat:1,clearcoatRoughness:.12}));
       group.add(red,white);
-      const band = new THREE.Mesh(new THREE.TorusGeometry(.425,.045,10,48), mat('#30343a'));
+      const band = new THREE.Mesh(new THREE.TorusGeometry(.455,.052,16,64), new THREE.MeshPhysicalMaterial({color:'#171b20',roughness:.28,metalness:.35,clearcoat:.8}));
       band.rotation.x=Math.PI/2; group.add(band);
-      const button = new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.08,32), mat('#30343a'));
+      const button = new THREE.Mesh(new THREE.CylinderGeometry(.145,.145,.09,40), new THREE.MeshPhysicalMaterial({color:'#1e252b',roughness:.22,metalness:.35,clearcoat:1}));
       button.rotation.x=Math.PI/2; button.position.z=.42; group.add(button);
-      const inner = new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.09,32), mat('#ffffff'));
+      const inner = new THREE.Mesh(new THREE.CylinderGeometry(.083,.083,.095,40), new THREE.MeshPhysicalMaterial({color:'#ffffff',roughness:.12,metalness:.05,clearcoat:1}));
       inner.rotation.x=Math.PI/2; inner.position.z=.47; group.add(inner);
       group.userData.index=i;
       group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
