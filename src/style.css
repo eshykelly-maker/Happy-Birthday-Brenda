@@ -532,3 +532,56 @@ footer{color:#fff!important;background:rgba(20,65,48,.82)!important;border:2px s
   .slot-reel img{height:65px}
   .slot-reel span{font-size:7px}
 }
+
+
+/* Sala do colecionador com moldura de menu de jogo retrô */
+.scene-wrap{
+  position:relative;
+  overflow:hidden;
+  border:8px solid #e8d39c;
+  border-radius:20px;
+  background:#278dc1;
+  box-shadow:0 12px 0 #8b633b,0 18px 34px #274c5a35,inset 0 0 0 3px #fff3cf;
+}
+.scene-label{
+  top:12px;
+  left:50%;
+  right:auto;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100% - 28px);
+  padding:9px 25px;
+  border:3px solid #705d50;
+  border-radius:7px;
+  background:linear-gradient(#fff9e8,#e9d9b4);
+  color:#26384b;
+  font-family:monospace;
+  font-size:clamp(11px,1.6vw,16px);
+  font-weight:1000;
+  letter-spacing:1px;
+  text-shadow:1px 1px #fff;
+  box-shadow:0 4px 0 #a58b69, inset 0 0 0 2px #fff;
+}
+.scene-label span{color:#d84a4e}
+.world{height:560px;width:100%;position:relative}
+.world canvas{display:block;width:100%;height:100%;image-rendering:auto}
+.world-hint{
+  bottom:12px;
+  left:50%;
+  right:auto;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100% - 24px);
+  padding:7px 13px;
+  border:2px solid #806342;
+  border-radius:6px;
+  background:#fff4d9eF;
+  color:#38553b;
+  font-family:monospace;
+  font-size:11px;
+  box-shadow:0 3px 0 #9a774e;
+}
+@media(max-width:760px){
+  .scene-wrap{border-width:5px;border-radius:14px}
+  .scene-label{top:9px;padding:7px 14px;letter-spacing:.5px}
+}
