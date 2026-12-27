@@ -485,3 +485,50 @@ footer{color:#fff!important;background:rgba(20,65,48,.82)!important;border:2px s
   box-shadow:inset 0 1px 4px #fff,0 2px 5px #94743a18;
 }
 @media(max-width:430px){.card-message{font-size:11px!important;line-height:1.5!important}}
+
+
+/* Slots agora exibem sprites oficiais dos Pokémon de várias gerações */
+.slot-reels{align-items:stretch}
+.slot-reel{
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  min-width:0;
+  padding:4px 2px;
+  overflow:hidden;
+}
+.slot-reel img{
+  display:block;
+  width:min(100%,92px);
+  height:76px;
+  object-fit:contain;
+  image-rendering:pixelated;
+  filter:drop-shadow(0 3px 2px #55452c44);
+}
+.slot-reel span{
+  display:block;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#39443c;
+  font-size:8px;
+  font-weight:900;
+  line-height:1.2;
+}
+.slot-reel.rolling img{animation:slotSprite .16s steps(2,end) infinite}
+@keyframes slotSprite{0%{transform:translateY(-3px)}100%{transform:translateY(3px)}}
+.slot-collection-caption{
+  margin:12px auto 0;
+  max-width:540px;
+  text-align:center;
+  color:#59765b;
+  font-size:11px;
+  line-height:1.5;
+}
+@media(max-width:430px){
+  .slot-reel img{height:65px}
+  .slot-reel span{font-size:7px}
+}
