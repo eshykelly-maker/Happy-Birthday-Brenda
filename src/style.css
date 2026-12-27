@@ -585,3 +585,31 @@ footer{color:#fff!important;background:rgba(20,65,48,.82)!important;border:2px s
   .scene-wrap{border-width:5px;border-radius:14px}
   .scene-label{top:9px;padding:7px 14px;letter-spacing:.5px}
 }
+
+
+/* Acabamento pixel-art para aproximar a sala da referência clássica Pokémon */
+.world canvas{
+  image-rendering:pixelated!important;
+  image-rendering:crisp-edges!important;
+  filter:saturate(1.2) contrast(1.12)!important;
+}
+.scene-wrap{
+  border:8px solid #e8d39c!important;
+  border-radius:12px!important;
+  background:#39a9e8!important;
+  box-shadow:0 9px 0 #8b633b,0 18px 34px #274c5a55,inset 0 0 0 3px #fff3cf!important;
+}
+.scene-label{
+  top:12px!important;
+  padding:9px 25px!important;
+  border:3px solid #705d50!important;
+  border-radius:7px!important;
+  background:linear-gradient(#fff9e8,#e9d9b4)!important;
+  color:#26384b!important;
+  font-family:'Press Start 2P',monospace!important;
+  font-size:clamp(9px,1.25vw,13px)!important;
+  letter-spacing:.5px!important;
+  box-shadow:0 4px 0 #a58b69,inset 0 0 0 2px #fff!important;
+}
+.world-hint{font-family:'Press Start 2P',monospace!important;font-size:8px!important;background:#fff4d9ee!important;border:2px solid #806342!important;border-radius:5px!important;padding:8px 11px!important;box-shadow:0 3px 0 #9a774e!important}
+@media(max-width:760px){.scene-wrap{border-width:5px!important}.world canvas{image-rendering:pixelated!important}}
