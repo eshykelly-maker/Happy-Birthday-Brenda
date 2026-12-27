@@ -598,3 +598,55 @@ footer{color:#fff!important;background:rgba(20,65,48,.82)!important;border:2px s
 .card-message{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:4!important;overflow:hidden!important;padding:5px!important;font-size:8px!important;line-height:1.3!important}
 .tcg-footer{font-size:5px!important;padding:4px 1px 0!important;flex:0 0 auto}.card-modal .modal-caption{font-size:10px!important;margin:9px 0!important}.card-modal .primary-btn{padding:9px 16px!important;font-size:12px!important}
 @media(max-width:430px){.card-modal{width:min(310px,calc(100vw - 32px))!important;padding:10px!important}.collect-card.tcg-card{border-width:5px!important}.tcg-inner{padding:6px!important}.holo-art{min-height:76px!important}.card-message{font-size:7px!important;-webkit-line-clamp:4!important}}
+
+
+/* Melhorar a leitura das qualidades e da mensagem sem sair da moldura da carta */
+.quality-panel{
+  padding:7px 6px!important;
+  margin-top:5px!important;
+  flex:0 1 auto!important;
+}
+.quality-panel .quality-label{
+  font-size:8px!important;
+  line-height:1.35!important;
+  letter-spacing:.35px!important;
+  margin:0 0 4px!important;
+}
+.quality-tags{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  gap:4px!important;
+  margin:5px 0 6px!important;
+}
+.quality-tags span{
+  font-size:9px!important;
+  line-height:1.2!important;
+  padding:4px 7px!important;
+}
+.birthday-message-label{
+  font-size:8px!important;
+  line-height:1.35!important;
+  letter-spacing:.65px!important;
+  margin:5px 0 4px!important;
+  padding-top:6px!important;
+}
+.card-message{
+  font-size:10px!important;
+  line-height:1.4!important;
+  padding:7px 8px!important;
+  -webkit-line-clamp:5!important;
+}
+.tcg-footer{
+  font-size:6.5px!important;
+  line-height:1.25!important;
+  letter-spacing:.15px!important;
+  padding:5px 1px 0!important;
+}
+@media(max-width:430px){
+  .quality-panel .quality-label{font-size:7px!important}
+  .quality-tags span{font-size:8px!important;padding:4px 6px!important}
+  .birthday-message-label{font-size:7px!important}
+  .card-message{font-size:9px!important;line-height:1.35!important;-webkit-line-clamp:5!important}
+  .tcg-footer{font-size:6px!important}
+}
