@@ -704,3 +704,137 @@ footer{color:#fff!important;background:rgba(20,65,48,.82)!important;border:2px s
 .holo-art .pokemon-image{position:relative!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;transform:none!important}
 .holo-art .art-caption{z-index:2!important;bottom:3px!important;left:0!important;right:0!important;text-align:center!important}
 @media(max-width:430px){.holo-art{flex:0 0 116px!important;height:116px!important;min-height:116px!important;padding:4px 7px 14px!important}}
+
+
+/* CARTA EM DESTAQUE: tamanho amplo, Pokémon inteiro e dedicatória confortável de ler */
+.modal-backdrop{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  overflow-y:auto!important;
+  padding:24px 14px 36px!important;
+  box-sizing:border-box!important;
+}
+.card-modal{
+  width:min(520px,calc(100vw - 32px))!important;
+  max-width:520px!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  flex:0 0 auto!important;
+  margin:12px auto 24px!important;
+  padding:18px!important;
+  box-sizing:border-box!important;
+}
+.collect-card.tcg-card{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:5 / 7!important;
+  padding:8px!important;
+  overflow:visible!important;
+  border:8px solid #e9cf83!important;
+  border-radius:16px!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
+.tcg-inner{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:12px!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+.tcg-topline{font-size:9px!important;line-height:1.4!important;flex:0 0 auto!important}
+.tcg-name-row{padding:6px 0!important;flex:0 0 auto!important}
+.tcg-name-row strong{font-size:25px!important}
+.tcg-name-row span{font-size:14px!important}
+.holo-art{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 245px!important;
+  width:100%!important;
+  height:245px!important;
+  min-height:245px!important;
+  max-height:none!important;
+  margin:8px 0!important;
+  padding:8px 12px 22px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+.holo-art .pokemon-image{
+  display:block!important;
+  position:relative!important;
+  z-index:1!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+}
+.holo-art .art-caption{z-index:2!important;bottom:4px!important;left:0!important;right:0!important;text-align:center!important;font-size:8px!important}
+.tcg-rarity-row{font-size:9px!important;padding:5px 2px!important;flex:0 0 auto!important}
+.tcg-ability{padding:8px 3px!important;gap:4px!important;flex:0 0 auto!important}
+.tcg-ability small{font-size:9px!important}
+.tcg-ability strong{font-size:14px!important;line-height:1.3!important}
+.tcg-attack{padding:8px 3px!important;gap:8px!important;flex:0 0 auto!important}
+.tcg-attack strong{font-size:13px!important;line-height:1.3!important}
+.tcg-attack b{font-size:17px!important}
+.energy-orbs{font-size:14px!important}
+.quality-panel{
+  display:block!important;
+  flex:0 0 auto!important;
+  min-height:0!important;
+  margin-top:8px!important;
+  padding:12px 11px!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+.quality-panel .quality-label{font-size:11px!important;line-height:1.45!important;margin:0 0 7px!important;letter-spacing:.45px!important}
+.quality-tags{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px!important;margin:7px 0 9px!important}
+.quality-tags span{font-size:12px!important;line-height:1.25!important;padding:6px 9px!important}
+.birthday-message-label{font-size:11px!important;line-height:1.4!important;margin:8px 0 6px!important;padding-top:9px!important;letter-spacing:.8px!important}
+.card-message{
+  display:block!important;
+  overflow:visible!important;
+  -webkit-line-clamp:unset!important;
+  -webkit-box-orient:initial!important;
+  min-height:0!important;
+  padding:11px 12px!important;
+  font-size:14px!important;
+  line-height:1.55!important;
+  white-space:normal!important;
+}
+.tcg-footer{font-size:8px!important;line-height:1.35!important;padding:8px 2px 0!important;flex:0 0 auto!important}
+.card-modal .modal-caption{font-size:12px!important;margin:14px 0!important;line-height:1.5!important}
+.card-modal .primary-btn{font-size:14px!important;padding:13px 18px!important}
+.pokemon-orbit{inset:12px!important;pointer-events:none!important}
+@media(max-width:600px){
+  .modal-backdrop{padding:12px 7px 26px!important}
+  .card-modal{width:calc(100vw - 18px)!important;max-width:520px!important;padding:8px!important;margin:8px auto 18px!important}
+  .collect-card.tcg-card{border-width:6px!important;padding:6px!important}
+  .tcg-inner{padding:8px!important}
+  .tcg-topline{font-size:7px!important}
+  .tcg-name-row strong{font-size:21px!important}
+  .holo-art{flex-basis:clamp(175px,48vw,225px)!important;height:clamp(175px,48vw,225px)!important;min-height:clamp(175px,48vw,225px)!important;margin:6px 0!important}
+  .tcg-rarity-row{font-size:8px!important}
+  .tcg-ability small{font-size:8px!important}
+  .tcg-ability strong{font-size:12px!important}
+  .tcg-attack strong{font-size:11px!important}
+  .quality-panel{padding:9px 7px!important}
+  .quality-panel .quality-label{font-size:9px!important}
+  .quality-tags span{font-size:10px!important;padding:5px 7px!important}
+  .birthday-message-label{font-size:9px!important}
+  .card-message{font-size:12px!important;line-height:1.5!important;padding:9px!important}
+  .tcg-footer{font-size:7px!important}
+}
