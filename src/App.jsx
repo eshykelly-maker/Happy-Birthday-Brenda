@@ -315,7 +315,6 @@ function SlotMachine(){
       <button className="slot-spin" onClick={spin} disabled={spinning}>{spinning?'GIRANDO...':'▶ GIRAR'}</button>
       <p className="slot-message">{message}</p>
     </div>
-    <p className="slot-collection-caption">Inclui Pokémon de Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar e Paldea.</p>
   </section>;
 }
 
