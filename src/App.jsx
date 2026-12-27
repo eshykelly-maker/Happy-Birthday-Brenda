@@ -36,12 +36,9 @@ function World({ onOpen, opened }) {
     camera.position.set(0, 5.2, 13.5);
     camera.lookAt(0, 2.2, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias:false, alpha:false, powerPreference:'high-performance' });
-    renderer.setPixelRatio(1);
-    renderer.setSize(Math.max(320,Math.round(host.clientWidth/3)), Math.max(180,Math.round(host.clientHeight/3)), false);
-    renderer.domElement.style.width='100%';
-    renderer.domElement.style.height='100%';
-    renderer.domElement.style.imageRendering='pixelated';
+    const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -196,7 +193,7 @@ function World({ onOpen, opened }) {
 
     const resize=()=>{
       const w=host.clientWidth,h=host.clientHeight;
-      camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(Math.max(320,Math.round(w/3)), Math.max(180,Math.round(h/3)), false);
+      camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h);
     };
     window.addEventListener('resize',resize);
     return ()=>{
