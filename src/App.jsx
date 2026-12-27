@@ -56,20 +56,58 @@ function World({ onOpen, opened }) {
     ground.position.y = -.35; ground.receiveShadow = true; scene.add(ground);
     const platform = new THREE.Mesh(new THREE.CylinderGeometry(5.3,5.5,.28,48), mat('#d7b58a'));
     platform.position.set(0,.02,0); platform.receiveShadow=true; scene.add(platform);
-    // Fundo 3D inspirado em uma rota de jogo Pokémon clássico.
-    const sky = new THREE.Mesh(new THREE.PlaneGeometry(13,7.4), new THREE.MeshBasicMaterial({color:'#78c9ef'}));
-    sky.position.set(0,3,-3.4); scene.add(sky);
-    const farHill = new THREE.Mesh(new THREE.SphereGeometry(1,32,20),new THREE.MeshStandardMaterial({color:'#399d69',roughness:1}));
-    farHill.scale.set(5.8,1.15,.22); farHill.position.set(-2.7,.65,-3.1); scene.add(farHill);
-    const nearHill = new THREE.Mesh(new THREE.SphereGeometry(1,32,20),new THREE.MeshStandardMaterial({color:'#53b85e',roughness:1}));
-    nearHill.scale.set(5.2,.82,.25); nearHill.position.set(3.2,.2,-3.0); scene.add(nearHill);
-    const distantTreeMat = new THREE.MeshStandardMaterial({color:'#176d55',roughness:1});
-    for(let i=0;i<25;i++){
-      const x=-6.2+i*.52;
-      const tree=new THREE.Mesh(new THREE.ConeGeometry(.24,.75,5),distantTreeMat);
-      tree.position.set(x,.85+(i%3)*.08,-2.85); scene.add(tree);
+    // Cenário de rota Pokémon: céu, montanhas, nuvens, árvores e vegetação.
+    const sky = new THREE.Mesh(new THREE.PlaneGeometry(18,10), new THREE.MeshBasicMaterial({color:'#48b9f2'}));
+    sky.position.set(0,3.1,-4.2); scene.add(sky);
+    const mountainMat = new THREE.MeshStandardMaterial({color:'#477fae',roughness:1,flatShading:true});
+    const mountainBack = new THREE.MeshStandardMaterial({color:'#315f91',roughness:1,flatShading:true});
+    const snowMat = new THREE.MeshStandardMaterial({color:'#d9efff',roughness:1,flatShading:true});
+    const addMountain=(x,z,scale,mat)=>{
+      const m=new THREE.Mesh(new THREE.ConeGeometry(1.8,3.2,5,1),mat);
+      m.position.set(x,1.45,z);m.scale.set(scale,scale,scale*.22);scene.add(m);
+      const cap=new THREE.Mesh(new THREE.ConeGeometry(.68,.92,5),snowMat);
+      cap.position.set(x,2.55*scale,z+.015);cap.scale.set(scale,scale,scale*.23);scene.add(cap);
+    };
+    addMountain(-4.6,-3.65,1.12,mountainBack);
+    addMountain(-1.7,-3.9,1.45,mountainMat);
+    addMountain(1.25,-3.8,1.75,mountainBack);
+    addMountain(4.5,-3.65,1.25,mountainMat);
+    const cloudMat=new THREE.MeshBasicMaterial({color:'#f2fbff'});
+    const addCloud=(x,y,z,scale)=>{
+      const g=new THREE.Group();
+      [[0,0,0,.62],[.48,.12,0,.48],[-.48,.08,0,.42],[.05,.3,0,.42]].forEach(([cx,cy,cz,r])=>{
+        const p=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),cloudMat);p.position.set(cx,cy,cz);g.add(p);
+      });
+      g.position.set(x,y,z);g.scale.setScalar(scale);scene.add(g);
+    };
+    addCloud(-4.6,4.4,-3.25,1.05);addCloud(3.8,4.5,-3.2,1.12);addCloud(.1,5.1,-3.3,.72);
+    const treeTrunk=new THREE.MeshStandardMaterial({color:'#80502d',roughness:1});
+    const treeLeaves=[0x248c4d,0x35a94e,0x58bd55].map(color=>new THREE.MeshStandardMaterial({color,roughness:1,flatShading:true}));
+    const addTree=(x,z,size=1)=>{
+      const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,.95,7),treeTrunk);
+      trunk.position.set(x,.35*size,z);trunk.scale.setScalar(size);scene.add(trunk);
+      [[0,1.05,0,.78],[.34,1.35,.02,.58],[-.34,1.35,.02,.58],[0,1.65,0,.48]].forEach(([tx,ty,tz,r],i)=>{
+        const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),treeLeaves[i%treeLeaves.length]);
+        crown.position.set(x+tx*size,ty*size,z+tz);crown.scale.set(1,1,.62);scene.add(crown);
+      });
+    };
+    addTree(-5.35,-2.35,1.12);addTree(5.35,-2.35,1.12);
+    addTree(-4.35,-2.8,.66);addTree(4.35,-2.8,.66);
+    const rockMat=new THREE.MeshStandardMaterial({color:'#8c9da5',roughness:1,flatShading:true});
+    [-4.3,4.25].forEach((x,i)=>{
+      const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.48,0),rockMat);
+      rock.position.set(x,.12,-1.95);rock.scale.set(1,.7,.55);scene.add(rock);
+    });
+    const flowerColors=[0xffd45d,0xff7b62,0xffffff];
+    for(let i=0;i<14;i++){
+      const x=-5.6+(i%7)*1.85,z=-1.85+(i%2)*.2;
+      const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.025,.22,5),treeTrunk);
+      stem.position.set(x,.12,z);scene.add(stem);
+      const bloom=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:flowerColors[i%3]}));
+      bloom.position.set(x,.25,z);scene.add(bloom);
     }
-
+    const distantGrass=new THREE.Mesh(new THREE.PlaneGeometry(15,2.1),new THREE.MeshBasicMaterial({color:'#65c85d'}));
+    distantGrass.position.set(0,-.15,-2.5);scene.add(distantGrass);
     // Expositor: madeira, duas prateleiras e suportes individuais.
     const wood = new THREE.MeshStandardMaterial({color:'#87512f',roughness:.42}), trim = new THREE.MeshStandardMaterial({color:'#f2d3a0',roughness:.3,metalness:.12}), dark = mat('#49301f',.5);
     const shelf = (y) => {
