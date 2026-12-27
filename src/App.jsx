@@ -252,36 +252,70 @@ function MusicPlayer(){
   return <button className={`music-toggle ${playing?'is-playing':''}`} onClick={toggle} aria-label={playing?'Pausar trilha':'Tocar trilha'}><span>{playing?'♫':'♪'}</span>{playing?'Pausar trilha':'Tocar trilha 8-bit'}</button>;
 }
 function SlotMachine(){
-  const symbols=['⚡','🔥','💧','🌿','⭐','♡'];
-  const [reels,setReels]=useState(['⚡','⭐','♡']);
+  const pokemon=[
+    {name:'Bulbasaur',id:1,gen:'Kanto'},
+    {name:'Charmander',id:4,gen:'Kanto'},
+    {name:'Squirtle',id:7,gen:'Kanto'},
+    {name:'Pikachu',id:25,gen:'Kanto'},
+    {name:'Chikorita',id:152,gen:'Johto'},
+    {name:'Cyndaquil',id:155,gen:'Johto'},
+    {name:'Totodile',id:158,gen:'Johto'},
+    {name:'Treecko',id:252,gen:'Hoenn'},
+    {name:'Torchic',id:255,gen:'Hoenn'},
+    {name:'Mudkip',id:258,gen:'Hoenn'},
+    {name:'Turtwig',id:387,gen:'Sinnoh'},
+    {name:'Chimchar',id:390,gen:'Sinnoh'},
+    {name:'Piplup',id:393,gen:'Sinnoh'},
+    {name:'Snivy',id:495,gen:'Unova'},
+    {name:'Tepig',id:498,gen:'Unova'},
+    {name:'Oshawott',id:501,gen:'Unova'},
+    {name:'Chespin',id:650,gen:'Kalos'},
+    {name:'Fennekin',id:653,gen:'Kalos'},
+    {name:'Froakie',id:656,gen:'Kalos'},
+    {name:'Rowlet',id:722,gen:'Alola'},
+    {name:'Litten',id:725,gen:'Alola'},
+    {name:'Popplio',id:728,gen:'Alola'},
+    {name:'Grookey',id:810,gen:'Galar'},
+    {name:'Scorbunny',id:813,gen:'Galar'},
+    {name:'Sobble',id:816,gen:'Galar'},
+    {name:'Sprigatito',id:906,gen:'Paldea'},
+    {name:'Fuecoco',id:909,gen:'Paldea'},
+    {name:'Quaxly',id:912,gen:'Paldea'}
+  ];
+  const [reels,setReels]=useState([pokemon[3],pokemon[8],pokemon[20]]);
   const [spinning,setSpinning]=useState(false);
-  const [message,setMessage]=useState('Puxe a alavanca e tente formar uma combinação especial!');
+  const [message,setMessage]=useState('Puxe a alavanca e encontre Pokémon de várias regiões!');
+  const [lastWon,setLastWon]=useState([]);
   const spin=()=>{
     if(spinning)return;
-    setSpinning(true);
-    setMessage('Girando os rolos...');
+    setSpinning(true);setLastWon([]);
+    setMessage('Os Pokémon estão chegando de várias regiões...');
     let ticks=0;
     const timer=setInterval(()=>{
-      setReels([0,1,2].map(()=>symbols[Math.floor(Math.random()*symbols.length)]));
+      setReels([0,1,2].map(()=>pokemon[Math.floor(Math.random()*pokemon.length)]));
       ticks++;
-      if(ticks>=12){
+      if(ticks>=16){
         clearInterval(timer);
-        const result=[0,1,2].map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
-        setReels(result);
-        setMessage(result.every(x=>x===result[0])?'✨ JACKPOT! Uma combinação perfeita para o aniversário da Brenda!':'Mais uma tentativa? A sorte está na próxima aventura!');
+        const result=[0,1,2].map(()=>pokemon[Math.floor(Math.random()*pokemon.length)]);
+        setReels(result);setLastWon(result);
+        setMessage(result.every(x=>x.name===result[0].name)?'✨ TRIO PERFEITO! Os Pokémon vieram comemorar com a Brenda!':'Que encontro incrível! Você encontrou Pokémon de '+[...new Set(result.map(x=>x.gen))].join(', ')+'.');
         setSpinning(false);
       }
-    },100);
+    },110);
   };
   return <section className="mini-game">
-    <div className="mini-game-heading"><div><span className="eyebrow">BÔNUS RETRÔ</span><h2>Mini jogo Pokémon</h2><p>Uma pequena máquina de combinações, só para brincar!</p></div><span className="game-pixel-icon">★</span></div>
+    <div className="mini-game-heading"><div><span className="eyebrow">BÔNUS RETRÔ</span><h2>Mini jogo Pokémon</h2><p>Encontre Pokémon de várias gerações, de Kanto a Paldea!</p></div><span className="game-pixel-icon">★</span></div>
     <div className="slot-cabinet">
-      <div className="slot-top"><span>POKÉMON SLOT</span><span>★ BONUS ★</span></div>
-      <div className="slot-score"><span>BRINCADEIRA</span><b>000888</b><span>PRÊMIO</span><b>888</b></div>
-      <div className="slot-reels">{reels.map((r,i)=><div className={`slot-reel ${spinning?'rolling':''}`} key={i}>{r}</div>)}</div>
+      <div className="slot-top"><span>POKÉMON SLOT</span><span>★ TODAS AS REGIÕES ★</span></div>
+      <div className="slot-score"><span>POKÉDEX</span><b>001–912</b><span>PRÊMIO</span><b>888</b></div>
+      <div className="slot-reels">{reels.map((p,i)=><div className={`slot-reel ${spinning?'rolling':''}`} key={i}>
+        <img src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`} alt={p.name} title={p.name}/>
+        <span>{p.name}</span>
+      </div>)}</div>
       <button className="slot-spin" onClick={spin} disabled={spinning}>{spinning?'GIRANDO...':'▶ GIRAR'}</button>
       <p className="slot-message">{message}</p>
     </div>
+    <p className="slot-collection-caption">Inclui Pokémon de Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar e Paldea.</p>
   </section>;
 }
 
