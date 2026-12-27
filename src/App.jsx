@@ -361,8 +361,10 @@ export default function App(){
   const [active,setActive]=useState(null);
   const [found,setFound]=useState([]);
   const [showFinal,setShowFinal]=useState(false);
+  const [finalSeen,setFinalSeen]=useState(false);
   const [showMiniGame,setShowMiniGame]=useState(false);
   const openCard=(i)=>{setActive(i);setFound(prev=>prev.includes(i)?prev:[...prev,i]);};
+  useEffect(()=>{if(found.length===cards.length && active===null && !finalSeen)setShowFinal(true);},[found,active,finalSeen]);
   return <main>
     {showIntro && <IntroScreen onStart={()=>setShowIntro(false)}/>}
     <header className="hero">
@@ -386,9 +388,9 @@ export default function App(){
           <span className="mini-icon">{found.includes(i)?<img src={c.image} alt="" />:'?'}</span><b>{found.includes(i)?c.name:'Carta misteriosa'}</b>
         </button>)}
       </div>
-      {found.length===8 && <button className="primary-btn final-btn" onClick={()=>setShowFinal(true)}>Abrir surpresa final ❤️</button>}
+      {found.length===8 && finalSeen && <button className="primary-btn final-btn" onClick={()=>setShowFinal(true)}>Rever carta especial ❤️</button>}
     </section>
-    {showFinal && <div className="modal-backdrop" onClick={()=>setShowFinal(false)}><div className="final-note" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setShowFinal(false)}>×</button><div className="eyebrow">UMA CARTA SÓ SUA</div><div className="big-heart">♥</div><h2>Feliz aniversário, Brenda!</h2><p>Que seu novo ciclo seja repleto de momentos felizes, sonhos realizados e motivos para sorrir. Espero que esse pequeno mundo tenha deixado seu dia um pouquinho mais especial. Você merece tudo de mais bonito! ❤️</p><small>Com carinho, alguém que preparou este mundinho para você.</small></div></div>}
+    {showFinal && <div className="modal-backdrop birthday-final-backdrop" onClick={()=>{setShowFinal(false);setFinalSeen(true);}}><div className="birthday-final-modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>{setShowFinal(false);setFinalSeen(true);}}>×</button><div className="birthday-final-card"><div className="final-card-top"><span>✦ POKÉMON BIRTHDAY ✦</span><span>★ 001/001</span></div><div className="final-card-banner">MISSÃO COMPLETA!</div><div className="final-pokemon-art"><div className="final-sparkles">✦　✧　★　✧　✦</div><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu comemorando"/><div className="final-pokeball">●</div></div><div className="final-card-title">FELIZZZ ANIVERSÁRIOOOOO<br/>BRENDAAAAA!!!</div><div className="final-card-message">VOCÊ DESBLOQUEOU TODAS AS CARTAS!<br/>Que seu dia seja cheio de alegria, aventuras, carinho e momentos tão especiais quanto você! Que essa nova jornada seja lendária! ❤️</div><div className="final-card-footer">TREINADORA BRENDA · NÍVEL LENDÁRIO ✦</div></div><p className="final-card-caption">Parabéns, treinadora! Você completou sua coleção! ✨</p><button className="primary-btn" onClick={()=>{setShowFinal(false);setFinalSeen(true);}}>Continuar aventura ❤️</button></div></div>}
     <CardModal card={active===null?null:cards[active]} onClose={()=>setActive(null)}/>
     <footer>Feito com carinho para Brenda <span>♥</span></footer>
   </main>;
